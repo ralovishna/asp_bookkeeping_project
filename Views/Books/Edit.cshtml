@@ -1,0 +1,130 @@
+﻿@using BookStack.Dto
+@model BookDto
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <!-- Page Header -->
+            <div class="text-center mb-4">
+                <h2 class="fw-bold text-primary p-3 rounded text-white" style="background: linear-gradient(135deg, #000046 0%, #1cb5e0 100%) !important;">
+                    <i class="bi bi-pencil-square me-2"></i>🖋️Edit Book
+                </h2>
+                <p class="text-muted">Update book information</p>
+            </div>
+
+            <!-- Form Card -->
+            <div class="card shadow border-0">
+                <div class="card-body p-4">
+                    <form method="post" enctype="multipart/form-data">
+
+                        <!-- Current Book Cover -->
+                        <div class="text-center mb-4">
+                            <img src="/Books/@ViewData["BookImageName"]"
+                                 class="img-thumbnail"
+                                 style="max-width: 200px; max-height: 280px; object-fit: contain;"
+                                 alt="Book Cover" />
+                        </div>
+
+                        <!-- Book Name -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-book text-primary me-1"></i>Book Name
+                            </label>
+                            <input class="form-control form-control-lg"
+                                   value="@Model.BookName"
+                                   asp-for="BookName"
+                                   placeholder="Enter book title" />
+                            <span asp-validation-for="BookName" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Author -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-person text-primary me-1"></i>Author
+                            </label>
+                            <input class="form-control form-control-lg"
+                                   value="@Model.Author"
+                                   asp-for="Author"
+                                   placeholder="Enter author's name" />
+                            <span asp-validation-for="Author" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Book Cover Upload -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-image text-primary me-1"></i>Book Cover
+                            </label>
+                            <input type="file"
+                                   class="form-control"
+                                   asp-for="BookImage" />
+                            <div class="form-text">Upload a new cover image (optional)</div>
+                            <span asp-validation-for="BookImage" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Genre and Price Row -->
+                        <div class="row">
+                            <div class="col-md-7 mb-3">
+                                <label class="form-label fw-semibold">
+                                    <i class="bi bi-tag text-primary me-1"></i>Genre
+                                </label>
+                                <select class="form-select form-select-lg" asp-for="Genre">
+                                    <option value="">-- Select Genre --</option>
+                                    <option>Fiction</option>
+                                    <option>Novel</option>
+                                    <option>History</option>
+                                    <option>Horror Fiction</option>
+                                    <option>Fantasy</option>
+                                    <option>Romance</option>
+                                    <option>Spirituality</option>
+                                    <option>Crime</option>
+                                    <option>Biography</option>
+                                    <option>Hinduism</option>
+                                </select>
+                                <span asp-validation-for="Genre" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-5 mb-3">
+                                <label class="form-label fw-semibold">
+                                    <i class="bi bi-currency-rupee text-primary me-1"></i>Price
+                                </label>
+                                <div class="input-group input-group-lg">
+                                    <span class="input-group-text">₹</span>
+                                    <input class="form-control"
+                                           value="@Model.Price"
+                                           asp-for="Price"
+                                           placeholder="0.00" />
+                                </div>
+                                <span asp-validation-for="Price" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- Created At -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-calendar-check text-primary me-1"></i>Created At
+                            </label>
+                            <input class="form-control form-control-lg"
+                                   readonly
+                                   value="@ViewData["CreatedAt"]" />
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a class="btn btn-outline-secondary btn-lg px-4"
+                               asp-action="Index"
+                               asp-controller="Books">
+                                <i class="bi bi-x-circle me-2"></i>Cancel
+                            </a>
+                            <button type="submit" class="btn btn-success btn-lg px-4">
+                                <i class="bi bi-check-circle me-2"></i>Update Book
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
